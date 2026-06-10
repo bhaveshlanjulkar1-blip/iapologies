@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>I'm Sorry ❤️</title>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;600;700&family=Great+Vibes&family=Playfair+Display:ital@1&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --pink: #f8b4c8;
+    --lavender: #c9b8f0;
+    --peach: #ffd5b8;
+    --blue: #b8d8f8;
+    --rose: #f472b6;
+    --violet: #a78bfa;
+  }
+
+  html, body {
+    width: 100%; height: 100%;
+    overflow: hidden;
+    font-family: 'Dancing Script', cursive;
+  }
+
+  body {
+    background: linear-gradient(135deg, #fce4ec 0%, #f3e5f5 25%, #fce4ec 50%, #e3f2fd 75%, #fff8e1 100%);
+    background-size: 400% 400%;
+    animation: gradShift 12s ease infinite;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    position: relative;
+  }
+
+  @keyframes gradShift {
+    0%   { background-position: 0% 50%; }
+    50%  { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  /* ── Canvas layers ── */
+  canvas {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* ── Typewriter overlay ── */
+  #intro {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 30;
+    background: linear-gradient(135deg, rgba(252,228,236,.92) 0%, rgba(243,229,245,.92) 40%, rgba(227,242,253,.92) 100%);
+    transition: opacity 1.2s ease;
+  }
+
+  #intro.fade-out { opacity: 0; pointer-events: none; }
+
+  #tw-line {
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(1.6rem, 5vw, 3rem);
+    color: #b5407a;
+    text-align: center;
+    padding: 0 1.5rem;
+    min-height: 4rem;
+    letter-spacing: 0.03em;
+  }
+
+  #tw-line .cursor {
+    display: inline-block;
+    width: 3px;
+    height: 1em;
+    background: #b5407a;
+    vertical-align: middle;
+    margin-left: 3px;
+    animation: blink .6s step-end infinite;
+  }
+
+  @keyframes blink { 50% { opacity: 0; } }
+
+  /* ── Main card ── */
+  #main {
+    position: relative;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 2.5rem 2rem 2rem;
+    max-width: 680px;
+    width: 92vw;
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 1.4s ease, transform 1.4s ease;
+  }
+
+  #main.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .sorry-title {
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(3.5rem, 12vw, 7.5rem);
+    line-height: 1.1;
+    background: linear-gradient(135deg, #e91e8c, #9c27b0, #e91e8c);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: shimmer 3s linear infinite, floatY 4s ease-in-out infinite;
+    filter: drop-shadow(0 4px 24px rgba(233,30,140,.35));
+    user-select: none;
+  }
+
+  @keyframes shimmer { to { background-position: 200% center; } }
+  @keyframes floatY {
+    0%, 100% { transform: translateY(0); }
+    50%       { transform: translateY(-10px); }
+  }
+
+  .sorry-msg {
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(1.1rem, 3.5vw, 1.6rem);
+    color: #7b3a6d;
+    line-height: 1.75;
+    margin: 1.4rem 0 2rem;
+    max-width: 500px;
+    opacity: 0;
+    animation: fadeUp 1s ease forwards;
+    animation-delay: 0.4s;
+  }
+
+  @keyframes fadeUp {
+    to { opacity: 1; transform: translateY(0); }
+    from { opacity: 0; transform: translateY(20px); }
+  }
+
+  /* ── Forgive button ── */
+  #forgiveBtn {
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(1.1rem, 3vw, 1.45rem);
+    font-weight: 600;
+    color: #fff;
+    background: linear-gradient(135deg, #f06292, #ba68c8, #f06292);
+    background-size: 200% auto;
+    border: none;
+    border-radius: 50px;
+    padding: .85em 2.6em;
+    cursor: pointer;
+    box-shadow: 0 6px 28px rgba(240,98,146,.45), 0 2px 8px rgba(186,104,200,.3);
+    transition: transform .2s ease, box-shadow .2s ease;
+    animation: shimmer 3s linear infinite;
+    opacity: 0;
+    animation: shimmer 3s linear infinite, fadeUp 1s ease .8s forwards;
+    position: relative;
+    overflow: hidden;
+    letter-spacing: 0.04em;
+  }
+
+  #forgiveBtn:hover {
+    transform: scale(1.06) translateY(-2px);
+    box-shadow: 0 12px 36px rgba(240,98,146,.55);
+  }
+
+  #forgiveBtn:active { transform: scale(.97); }
+
+  #forgiveBtn::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 50% 50%, rgba(255,255,255,.3), transparent 70%);
+    opacity: 0;
+    transition: opacity .3s;
+  }
+
+  #forgiveBtn:hover::after { opacity: 1; }
+
+  /* ── Music control ── */
+  #musicBtn {
+    position: fixed;
+    bottom: 1.4rem;
+    right: 1.4rem;
+    z-index: 40;
+    width: 48px; height: 48px;
+    border-radius: 50%;
+    border: 2px solid rgba(240,98,146,.55);
+    background: rgba(255,255,255,.65);
+    backdrop-filter: blur(8px);
+    cursor: pointer;
+    font-size: 1.3rem;
+    display: flex; align-items: center; justify-content: center;
+    transition: transform .2s, box-shadow .2s;
+    box-shadow: 0 4px 14px rgba(240,98,146,.25);
+  }
+
+  #musicBtn:hover { transform: scale(1.1); box-shadow: 0 6px 20px rgba(240,98,146,.4); }
+
+  /* ── Petals drifting ── */
+  .petal {
+    position: fixed;
+    pointer-events: none;
+    z-index: 1;
+    border-radius: 50% 0;
+    opacity: .75;
+    animation: drift linear infinite;
+  }
+
+  @keyframes drift {
+    0%   { transform: translateY(-30px) rotate(0deg) translateX(0); opacity: .8; }
+    100% { transform: translateY(110vh) rotate(720deg) translateX(60px); opacity: 0; }
+  }
+
+  @media (max-width: 480px) {
+    .sorry-msg { font-size: 1.05rem; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Typewriter intro -->
+<div id="intro">
+  <div id="tw-line"><span id="tw-text"></span><span class="cursor"></span></div>
+</div>
+
+<!-- Main apology card -->
+<div id="main">
+  <h1 class="sorry-title">I'm Sorry ❤️</h1>
+  <p class="sorry-msg">
+    From the deepest corner of my heart,<br>
+    I want you to know how truly sorry I am.<br>
+    You deserve nothing but kindness and love,<br>
+    and I promise to do better — for you, always.
+  </p>
+  <button id="forgiveBtn" onclick="burst()">🌸 Please Forgive Me 🌸</button>
+</div>
+
+<!-- Canvas for flowers & butterflies -->
+<canvas id="c"></canvas>
+
+<!-- Music toggle -->
+<button id="musicBtn" onclick="toggleMusic()" title="Toggle music" aria-label="Toggle ambient music">🎵</button>
+
+<script>
+// ── Canvas setup ──────────────────────────────────────────────────────────────
+const canvas = document.getElementById('c');
+const ctx = canvas.getContext('2d');
+let W, H;
+function resize() { W = canvas.width = window.innerWidth; H = canvas.height = window.innerHeight; }
+resize();
+window.addEventListener('resize', resize);
+
+// ── Ambient petals (DOM) ──────────────────────────────────────────────────────
+const petalColors = ['#f8b4c8','#ffd5b8','#c9b8f0','#b8d8f8','#f9c5d1','#d4b8f0'];
+function spawnPetal() {
+  const el = document.createElement('div');
+  el.className = 'petal';
+  const sz = 7 + Math.random() * 12;
+  el.style.cssText = `
+    width:${sz}px; height:${sz}px;
+    left:${Math.random()*100}vw;
+    top:-20px;
+    background:${petalColors[Math.floor(Math.random()*petalColors.length)]};
+    animation-duration:${6+Math.random()*8}s;
+    animation-delay:${Math.random()*4}s;
+    transform-origin: center;
+  `;
+  document.body.appendChild(el);
+  setTimeout(() => el.remove(), 16000);
+}
+setInterval(spawnPetal, 600);
+for (let i = 0; i < 12; i++) setTimeout(spawnPetal, i * 200);
+
+// ── Flower class ──────────────────────────────────────────────────────────────
+class Flower {
+  constructor(x, y, forced) {
+    this.x = x ?? Math.random() * W;
+    this.y = y ?? H - 40 - Math.random() * 200;
+    this.r = 0;
+    this.maxR = forced ? 28 + Math.random() * 22 : 18 + Math.random() * 18;
+    this.grow = 0.45 + Math.random() * 0.35;
+    this.petals = 5 + Math.floor(Math.random() * 3);
+    this.hue = Math.random() * 60 + 280; // purple-pink-red range
+    this.alpha = 1;
+    this.bloomed = false;
+    this.life = 0;
+    this.maxLife = 120 + Math.random() * 80;
+  }
+  update() {
+    if (this.r < this.maxR) this.r += this.grow;
+    else {
+      this.bloomed = true;
+      this.life++;
+    }
+    if (this.life > this.maxLife) this.alpha -= 0.012;
+    return this.alpha > 0;
+  }
+  draw() {
+    const { x, y, r, petals, hue, alpha } = this;
+    ctx.save();
+    ctx.globalAlpha = Math.min(alpha, 0.85);
+    ctx.translate(x, y);
+    // petals
+    for (let i = 0; i < petals; i++) {
+      ctx.save();
+      ctx.rotate((Math.PI * 2 / petals) * i);
+      ctx.beginPath();
+      ctx.ellipse(0, -r * 0.65, r * 0.38, r * 0.6, 0, 0, Math.PI * 2);
+      ctx.fillStyle = `hsl(${hue + i * 12}, 85%, 72%)`;
+      ctx.fill();
+      ctx.restore();
+    }
+    // center
+    ctx.beginPath();
+    ctx.arc(0, 0, r * 0.28, 0, Math.PI * 2);
+    ctx.fillStyle = `hsl(${hue + 40}, 90%, 88%)`;
+    ctx.fill();
+    ctx.restore();
+  }
+}
+
+// ── Butterfly class ───────────────────────────────────────────────────────────
+class Butterfly {
+  constructor(forced) {
+    this.reset(forced);
+  }
+  reset(forced) {
+    this.x = Math.random() * W;
+    this.y = forced ? (H * 0.2 + Math.random() * H * 0.5) : (Math.random() * H);
+    this.vx = (Math.random() - 0.5) * 1.8;
+    this.vy = (Math.random() - 0.5) * 1.4;
+    this.size = forced ? 18 + Math.random() * 14 : 12 + Math.random() * 12;
+    this.hue = Math.random() * 320;
+    this.wingPhase = Math.random() * Math.PI * 2;
+    this.wingSpeed = 0.12 + Math.random() * 0.09;
+    this.wander = 0;
+    this.alpha = 0;
+    this.fadeIn = true;
+    this.life = 0;
+    this.maxLife = 300 + Math.random() * 200;
+  }
+  update() {
+    if (this.fadeIn && this.alpha < 0.85) this.alpha += 0.02;
+    else this.fadeIn = false;
+    this.life++;
+    if (this.life > this.maxLife) this.alpha -= 0.012;
+
+    this.wander += 0.02;
+    this.vx += Math.sin(this.wander * 1.3) * 0.04;
+    this.vy += Math.cos(this.wander) * 0.03;
+    const speed = Math.hypot(this.vx, this.vy);
+    if (speed > 2.2) { this.vx *= 2.2/speed; this.vy *= 2.2/speed; }
+    this.x += this.vx;
+    this.y += this.vy;
+    this.wingPhase += this.wingSpeed;
+
+    if (this.x < -40) this.x = W + 40;
+    if (this.x > W + 40) this.x = -40;
+    if (this.y < -40) this.y = H + 40;
+    if (this.y > H + 40) this.y = -40;
+
+    return this.alpha > 0;
+  }
+  draw() {
+    const { x, y, size, hue, wingPhase, alpha } = this;
+    ctx.save();
+    ctx.globalAlpha = alpha;
+    ctx.translate(x, y);
+    const angle = Math.atan2(this.vy, this.vx);
+    ctx.rotate(angle + Math.PI / 2);
+    const flap = Math.abs(Math.sin(wingPhase));
+    // upper wings
+    ctx.save();
+    ctx.scale(flap, 1);
+    ctx.beginPath();
+    ctx.ellipse(-size * 0.5, -size * 0.2, size * 0.6, size * 0.45, -0.4, 0, Math.PI * 2);
+    ctx.fillStyle = `hsla(${hue}, 80%, 68%, 0.85)`;
+    ctx.fill();
+    ctx.beginPath();
+    ctx.ellipse(size * 0.5, -size * 0.2, size * 0.6, size * 0.45, 0.4, 0, Math.PI * 2);
+    ctx.fillStyle = `hsla(${hue + 30}, 80%, 68%, 0.85)`;
+    ctx.fill();
+    // lower wings
+    ctx.beginPath();
+    ctx.ellipse(-size * 0.35, size * 0.2, size * 0.38, size * 0.28, -0.3, 0, Math.PI * 2);
+    ctx.fillStyle = `hsla(${hue + 15}, 75%, 74%, 0.75)`;
+    ctx.fill();
+    ctx.beginPath();
+    ctx.ellipse(size * 0.35, size * 0.2, size * 0.38, size * 0.28, 0.3, 0, Math.PI * 2);
+    ctx.fillStyle = `hsla(${hue + 45}, 75%, 74%, 0.75)`;
+    ctx.fill();
+    ctx.restore();
+    // body
+    ctx.beginPath();
+    ctx.ellipse(0, 0, size * 0.1, size * 0.5, 0, 0, Math.PI * 2);
+    ctx.fillStyle = `hsl(${hue}, 60%, 35%)`;
+    ctx.fill();
+    ctx.restore();
+  }
+}
+
+// ── Particle / sparkle class ─────────────────────────────────────────────────
+class Sparkle {
+  constructor(x, y) {
+    this.x = x; this.y = y;
+    this.r = 2 + Math.random() * 3;
+    this.vx = (Math.random() - 0.5) * 3;
+    this.vy = -1.5 - Math.random() * 3;
+    this.alpha = 1;
+    this.hue = Math.random() * 80 + 280;
+  }
+  update() {
+    this.x += this.vx; this.y += this.vy;
+    this.vy += 0.07;
+    this.alpha -= 0.015;
+    return this.alpha > 0;
+  }
+  draw() {
+    ctx.save();
+    ctx.globalAlpha = this.alpha;
+    ctx.beginPath();
+    ctx.arc(this.x, this.y, this.r, 0, Math.PI * 2);
+    ctx.fillStyle = `hsl(${this.hue}, 90%, 72%)`;
+    ctx.fill();
+    ctx.restore();
+  }
+}
+
+// ── State ─────────────────────────────────────────────────────────────────────
+let flowers = [], butterflies = [], sparkles = [];
+let frame = 0;
+
+// seed initial butterflies
+for (let i = 0; i < 8; i++) butterflies.push(new Butterfly(false));
+// seed a few background flowers
+for (let i = 0; i < 5; i++) flowers.push(new Flower());
+
+function spawnFlower(x, y, forced) { flowers.push(new Flower(x, y, forced)); }
+function spawnButterfly(forced) { butterflies.push(new Butterfly(forced)); }
+
+function loop() {
+  ctx.clearRect(0, 0, W, H);
+  frame++;
+
+  // organic flower spawn
+  if (frame % 60 === 0) {
+    const edge = Math.random();
+    if (edge < 0.5) spawnFlower(Math.random() * W, H - 20 - Math.random() * 140);
+    else if (edge < 0.75) spawnFlower(10 + Math.random() * 80, 60 + Math.random() * (H - 120));
+    else spawnFlower(W - 90 + Math.random() * 80, 60 + Math.random() * (H - 120));
+  }
+  // butterfly spawn
+  if (frame % 90 === 0 && butterflies.length < 20) spawnButterfly(false);
+
+  flowers = flowers.filter(f => { if (!f.update()) return false; f.draw(); return true; });
+  butterflies = butterflies.filter(b => { if (!b.update()) return false; b.draw(); return true; });
+  sparkles = sparkles.filter(s => { if (!s.update()) return false; s.draw(); return true; });
+
+  requestAnimationFrame(loop);
+}
+loop();
+
+// ── Burst on "Forgive Me" ────────────────────────────────────────────────────
+function burst() {
+  const btn = document.getElementById('forgiveBtn');
+  const rect = btn.getBoundingClientRect();
+  const cx = rect.left + rect.width / 2;
+  const cy = rect.top + rect.height / 2;
+  // spawn burst flowers
+  for (let i = 0; i < 16; i++) {
+    const angle = (Math.PI * 2 / 16) * i;
+    const dist = 60 + Math.random() * 140;
+    flowers.push(new Flower(cx + Math.cos(angle) * dist, cy + Math.sin(angle) * dist, true));
+  }
+  // burst butterflies
+  for (let i = 0; i < 10; i++) spawnButterfly(true);
+  // sparkles
+  for (let i = 0; i < 60; i++) sparkles.push(new Sparkle(cx + (Math.random()-0.5)*160, cy + (Math.random()-0.5)*80));
+
+  btn.textContent = '💗 Thank You ';
+  btn.style.background = 'linear-gradient(135deg, #ec407a, #7b1fa2, #ec407a)';
+  setTimeout(() => { btn.textContent = '🌸 Please Forgive Me 🌸'; btn.style.background = ''; }, 3500);
+}
+
+// ── Typewriter intro ──────────────────────────────────────────────────────────
+const lines = [
+  { text: "I know I made a mistake...", delay: 60 },
+  { text: "And I truly want to say...", delay: 60 },
+];
+const twEl = document.getElementById('tw-text');
+let curLine = 0, curChar = 0, typing = true;
+
+function typeNext() {
+  if (curLine >= lines.length) { showMain(); return; }
+  const { text, delay } = lines[curLine];
+  if (curChar < text.length) {
+    twEl.textContent = text.slice(0, ++curChar);
+    setTimeout(typeNext, delay + Math.random() * 30);
+  } else {
+    setTimeout(() => eraseNext(text), 1200);
+  }
+}
+
+function eraseNext(text) {
+  if (curChar > 0) {
+    twEl.textContent = text.slice(0, --curChar);
+    setTimeout(() => eraseNext(text), 30);
+  } else {
+    curLine++; curChar = 0;
+    setTimeout(typeNext, 400);
+  }
+}
+
+function showMain() {
+  const intro = document.getElementById('intro');
+  intro.classList.add('fade-out');
+  setTimeout(() => { intro.style.display = 'none'; }, 1300);
+  const main = document.getElementById('main');
+  main.classList.add('visible');
+  // bloom flowers on reveal
+  for (let i = 0; i < 12; i++) setTimeout(() => {
+    spawnFlower(null, null, true);
+    spawnButterfly(true);
+  }, i * 120);
+}
+
+setTimeout(typeNext, 700);
+
+// ── Music ────────────────────────────────────────────────────────────────────
+let audioCtx = null, playing = false, gainNode = null, sources = [];
+const btn = document.getElementById('musicBtn');
+
+function createAmbientMusic() {
+  audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  gainNode = audioCtx.createGain();
+  gainNode.gain.setValueAtTime(0, audioCtx.currentTime);
+  gainNode.gain.linearRampToValueAtTime(0.18, audioCtx.currentTime + 2);
+  gainNode.connect(audioCtx.destination);
+
+  // soft pad: layered sine waves
+  const notes = [261.63, 329.63, 392, 493.88, 523.25]; // C maj 7 chord
+  notes.forEach((freq, i) => {
+    const osc = audioCtx.createOscillator();
+    const g = audioCtx.createGain();
+    osc.type = 'sine';
+    osc.frequency.value = freq;
+    g.gain.value = 0.06 - i * 0.008;
+    osc.connect(g); g.connect(gainNode);
+    osc.start();
+    sources.push(osc);
+  });
+  // gentle higher melody
+  const melody = [523.25, 587.33, 659.25, 698.46, 783.99, 880];
+  let t = audioCtx.currentTime + 1;
+  function playNote(i) {
+    if (!playing) return;
+    const osc = audioCtx.createOscillator();
+    const g = audioCtx.createGain();
+    osc.type = 'triangle';
+    osc.frequency.value = melody[i % melody.length];
+    g.gain.setValueAtTime(0, t);
+    g.gain.linearRampToValueAtTime(0.07, t + 0.15);
+    g.gain.linearRampToValueAtTime(0, t + 1.2);
+    osc.connect(g); g.connect(gainNode);
+    osc.start(t); osc.stop(t + 1.3);
+    t += 1.6 + Math.random() * 0.8;
+    setTimeout(() => playNote(i + 1), (t - audioCtx.currentTime) * 800);
+  }
+  playNote(0);
+}
+
+function toggleMusic() {
+  if (!audioCtx) {
+    playing = true;
+    createAmbientMusic();
+    btn.textContent = '🔊';
+  } else if (playing) {
+    gainNode.gain.linearRampToValueAtTime(0, audioCtx.currentTime + 0.5);
+    playing = false;
+    btn.textContent = '🔇';
+  } else {
+    playing = true;
+    gainNode.gain.linearRampToValueAtTime(0.18, audioCtx.currentTime + 1);
+    btn.textContent = '🔊';
+    sources.forEach(s => { try { } catch(e) {} });
+  }
+}
+</script>
+</body>
+</html>
